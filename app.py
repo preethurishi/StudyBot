@@ -45,7 +45,12 @@ for key, value in defaults.items():
 
 @st.cache_resource
 def get_client():
-    return OpenAI()
+    try:
+        api_key = st.secrets["OPENAI_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        api_key = os.getenv("OPENAI_API_KEY")
+
+    return OpenAI(api_key=api_key)
 
 # =====================================================
 # 4. PREMIUM UI DESIGN
